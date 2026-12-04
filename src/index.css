@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-shimmer {
+    background: linear-gradient(90deg, #f3ead8 25%, #faf5ec 50%, #f3ead8 75%);
+    background-size: 200% 100%;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #ff6b35 0%, #e63946 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@keyframes burger-drop-3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1300px) translateY(-56px) rotateX(16deg) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(8px) rotateX(-3deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes masala-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 50px) rotateX(0deg) rotateZ(0deg) scale(0.8);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), 230px, 12px) rotateX(180deg) rotateZ(var(--rot-z, 145deg)) scale(0.92);
+  }
+}
+
+@keyframes cheese-drip-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 45px) scaleY(0.75);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate3d(0, 20px, 38px) scaleY(1.12);
+  }
+  78% {
+    opacity: 0.9;
+    transform: translate3d(0, 155px, 24px) scaleY(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 195px, 14px) scaleX(1.22) scaleY(0.65);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  45% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-52px) scale(1.25);
+  }
+}
+
+@keyframes orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-burger-drop-3d {
+  animation: burger-drop-3d 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-masala-fall {
+  animation: masala-fall var(--fall-dur, 2.8s) cubic-bezier(0.35, 0.05, 0.65, 0.95) var(--fall-delay, 0s) infinite;
+}
+
+.animate-cheese-drip {
+  animation: cheese-drip-fall var(--drip-dur, 3s) ease-in var(--drip-delay, 0s) infinite;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 3.6s ease-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
