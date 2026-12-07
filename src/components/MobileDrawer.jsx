@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
-import { X, ShoppingBag, User } from 'lucide-react';
+import { LogOut, X, ShoppingBag, User } from 'lucide-react';
 import { SITE } from '../config/site';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 export default function MobileDrawer({
   open,
@@ -9,6 +11,9 @@ export default function MobileDrawer({
   cartCount,
   onOpenAuth,
 }) {
+  const { user, logout } = useAuth();
+  const { showToast } = useToast();
+
   if (!open) return null;
 
   return (
@@ -60,17 +65,40 @@ export default function MobileDrawer({
             </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onOpenAuth();
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3 font-display text-sm font-semibold text-white transition hover:bg-brand-orange"
-          >
-            <User className="h-4 w-4" />
-            Login / Sign Up
-          </button>
+          {user ? (
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2.5 rounded-2xl border border-brand-orange/30 bg-cream-warm px-4 py-2.5 text-sm font-semibold text-charcoal">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-orange font-display text-xs font-bold text-charcoal">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="truncate font-display">{user.name}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  showToast('Signed out successfully');
+                  onClose();
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-red px-5 py-3 font-display text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                <LogOut className="h-4 w-4" />
+                Logout
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenAuth();
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3 font-display text-sm font-semibold text-white transition hover:bg-brand-orange hover:text-charcoal"
+            >
+              <User className="h-4 w-4" />
+              Login / Sign Up
+            </button>
+          )}
         </div>
       </aside>
     </div>

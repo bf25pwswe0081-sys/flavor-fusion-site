@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Flame, Menu, Search, ShoppingBag, User } from 'lucide-react';
+import { Flame, LogOut, Menu, Search, ShoppingBag, User } from 'lucide-react';
 import { SITE } from '../config/site';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { useScrolled } from '../hooks/useScrolled';
 import SearchOverlay from './SearchOverlay';
 import AuthModal from './AuthModal';
@@ -17,7 +19,9 @@ export const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const { user, logout } = useAuth();
   const { totalCount, pulseKey } = useCart();
+  const { showToast } = useToast();
   const scrolled = useScrolled(16);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -101,14 +105,39 @@ export default function Navbar() {
               )}
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setAuthOpen(true)}
-              className="hidden items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-brand-orange hover:shadow-glow sm:inline-flex"
-            >
-              <User className="h-4 w-4" />
-              Login / Sign Up
-            </button>
+            {user ? (
+              <div className="hidden items-center gap-2 sm:inline-flex">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-orange/40 bg-cream-warm px-3.5 py-1.5 text-xs font-semibold text-charcoal">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-orange font-display text-[11px] font-bold text-charcoal">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="max-w-[110px] truncate font-display">
+                    {user.name}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout();
+                    showToast('Signed out successfully');
+                  }}
+                  aria-label="Logout"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-brand-red"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                className="hidden items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-brand-orange hover:text-charcoal hover:shadow-glow sm:inline-flex"
+              >
+                <User className="h-4 w-4" />
+                Login / Sign Up
+              </button>
+            )}
 
             <button
               type="button"

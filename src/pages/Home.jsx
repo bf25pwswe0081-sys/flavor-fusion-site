@@ -78,17 +78,16 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-orange/20 bg-white/90 px-4 py-1.5 text-xs font-semibold text-brand-orange shadow-sm backdrop-blur-sm animate-fade-up">
-              <Flame className="h-3.5 w-3.5 fill-brand-orange text-brand-orange" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-charcoal/15 bg-white/90 px-4 py-1.5 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-sm animate-fade-up">
+              <Flame className="h-3.5 w-3.5 fill-charcoal text-charcoal" />
               Freshly Prepared • Free Delivery Over ${SITE.freeDeliveryThreshold}
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-charcoal sm:text-5xl lg:text-6xl animate-fade-up">
-              Delicious Food,{' '}
-              <span className="text-gradient">Delivered to Your Door.</span>
+              Delicious Food, Delivered to Your Door.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal-muted sm:text-lg animate-fade-up">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg animate-fade-up">
               {SITE.heroDescription}
             </p>
 
@@ -102,18 +101,18 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="mt-10 grid max-w-md grid-cols-3 gap-5 border-t border-charcoal/10 pt-7">
+            <div className="mt-10 grid max-w-md grid-cols-3 gap-5 border-t border-charcoal/15 pt-7 text-charcoal">
               <div>
-                <div className="font-display text-2xl font-extrabold text-charcoal">30m</div>
-                <div className="text-xs font-medium text-charcoal-muted">Avg. Delivery</div>
+                <div className="font-display text-2xl font-extrabold">30m</div>
+                <div className="text-xs font-medium">Avg. Delivery</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-extrabold text-charcoal">4.9★</div>
-                <div className="text-xs font-medium text-charcoal-muted">12k+ Reviews</div>
+                <div className="font-display text-2xl font-extrabold">4.9★</div>
+                <div className="text-xs font-medium">12k+ Reviews</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-extrabold text-charcoal">100%</div>
-                <div className="text-xs font-medium text-charcoal-muted">Fresh Produce</div>
+                <div className="font-display text-2xl font-extrabold">100%</div>
+                <div className="text-xs font-medium">Fresh Produce</div>
               </div>
             </div>
           </div>

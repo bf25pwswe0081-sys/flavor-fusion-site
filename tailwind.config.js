@@ -5,20 +5,20 @@ export default {
     extend: {
       colors: {
         cream: {
-          DEFAULT: '#FFFDF8',
-          warm: '#FAF5EC',
-          deep: '#F3EAD8',
+          DEFAULT: '#FFFBF4',
+          warm: '#F7F4E3',
+          deep: '#CDC6B6',
         },
         charcoal: {
-          DEFAULT: '#1A1A1A',
-          soft: '#2B2B2B',
-          muted: '#5C5852',
+          DEFAULT: '#0A0A0A',
+          soft: '#181818',
+          muted: '#253A4A',
         },
         brand: {
-          orange: '#FF6B35',
-          orangeDark: '#E8531D',
-          red: '#E63946',
-          amber: '#F59E0B',
+          orange: '#A15C38',
+          orangeDark: '#9E6752',
+          red: '#2D0000',
+          amber: '#A15C38',
         },
       },
       fontFamily: {
@@ -26,9 +26,9 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 8px 30px rgba(26, 26, 26, 0.06)',
-        'card-hover': '0 20px 45px rgba(26, 26, 26, 0.12)',
-        glow: '0 12px 32px rgba(255, 107, 53, 0.28)',
+        card: '0 8px 30px rgba(10, 10, 10, 0.08)',
+        'card-hover': '0 20px 45px rgba(10, 10, 10, 0.16)',
+        glow: '0 12px 32px rgba(161, 92, 56, 0.28)',
       },
       keyframes: {
         float: {

@@ -17,17 +17,17 @@ export default function SectionHeading({
     >
       <div className={centered ? 'max-w-2xl' : 'max-w-xl'}>
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-orange/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-orange">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-charcoal/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-charcoal">
+            <span className="h-1.5 w-1.5 rounded-full bg-charcoal" />
             {eyebrow}
           </span>
         )}
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
           {title}{' '}
-          {highlight && <span className="text-gradient">{highlight}</span>}
+          {highlight && <span className="text-charcoal">{highlight}</span>}
         </h2>
         {subtitle && (
-          <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
+          <p className="mt-3 text-base leading-relaxed text-charcoal">
             {subtitle}
           </p>
         )}

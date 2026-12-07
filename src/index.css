@@ -19,14 +19,13 @@
 
 @layer utilities {
   .bg-shimmer {
-    background: linear-gradient(90deg, #f3ead8 25%, #faf5ec 50%, #f3ead8 75%);
+    background: linear-gradient(90deg, #cdc6b6 25%, #fffbf4 50%, #cdc6b6 75%);
     background-size: 200% 100%;
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #ff6b35 0%, #e63946 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #0a0a0a;
+    -webkit-text-fill-color: #0a0a0a;
   }
 
   .no-scrollbar::-webkit-scrollbar {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, Sparkles } from 'lucide-react';
 import { SITE } from '../config/site';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { isValidEmail } from '../utils/validation';
 import Button from './Button';
@@ -9,6 +10,7 @@ export default function AuthModal({ open, onClose }) {
   const [mode, setMode] = useState('login');
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
+  const { login } = useAuth();
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -41,6 +43,7 @@ export default function AuthModal({ open, onClose }) {
       return;
     }
     setError('');
+    login({ name: mode === 'signup' ? form.name : '', email: form.email });
     showToast(
       mode === 'login'
         ? `Welcome back to ${SITE.name}!`
